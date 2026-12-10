@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111114">
+<title>Liza — Race Weekend</title>
+<style>
+:root{--red:#e10600;--ink:#111114;--paper:#f5f3ef;--muted:#aaa9ad}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:32px 20px;position:relative;isolation:isolate}
+.screen:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 75% 30%,#3b1010 0,transparent 42%),linear-gradient(135deg,#17171b,#09090b)}
+.screen:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(transparent 95%,#fff 96%),linear-gradient(90deg,transparent 95%,#fff 96%);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent,#000)}
+.wrap{width:min(920px,100%);margin:auto}
+.kicker{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#ff514b;font-weight:800}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(3.2rem,12vw,8.5rem);line-height:.86;letter-spacing:-.08em;margin:22px 0}
+h1 span{color:var(--red)}
+h2{font-size:clamp(2rem,6vw,4.4rem);line-height:.95;letter-spacing:-.055em}
+.lead{font-size:clamp(1rem,2.4vw,1.3rem);line-height:1.55;color:#d0cfd2;max-width:620px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(42px,10vh,90px);font-size:.7rem;letter-spacing:.2em;color:#c5c3c6}
+.pill{border:1px solid #555;border-radius:99px;padding:9px 13px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.car-art{height:250px;position:relative;display:flex;align-items:center;justify-content:center}
+.car-art:before{content:"";position:absolute;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);top:60%}
+.car{width:100%;max-width:390px;height:110px;position:relative;filter:drop-shadow(0 18px 20px #000)}
+.car-body{position:absolute;left:8%;right:7%;top:38px;height:35px;background:linear-gradient(180deg,#ff3029,#a60000);clip-path:polygon(0 55%,17% 45%,28% 10%,53% 0,70% 22%,85% 30%,100% 65%,96% 83%,8% 83%);border-top:2px solid #ff8a85}
+.car-wing{position:absolute;left:2%;top:57px;width:75px;height:8px;background:#d9d9d9;transform:skew(-22deg)}
+.car-wing:after{content:"";position:absolute;right:-280px;width:65px;height:7px;background:#d9d9d9}
+.wheel{position:absolute;top:56px;width:37px;height:48px;background:#09090a;border:5px solid #333;border-radius:9px}
+.w1{left:23%}.w2{right:22%}
+.cockpit{position:absolute;left:48%;top:21px;width:45px;height:25px;border-radius:50% 50% 0 0;background:#17171b;border:3px solid #777}
+.flame{position:absolute;left:0;top:48%;width:35%;height:4px;background:linear-gradient(90deg,transparent,var(--red));animation:streak 1.5s infinite}
+@keyframes streak{0%{transform:translateX(-20px);opacity:0}50%{opacity:1}100%{transform:translateX(80px);opacity:0}}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--red);color:white;border:0;padding:17px 22px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,94% 0,100% 25%,100% 100%,6% 100%,0 75%);transition:.2s}
+.btn:hover{background:#ff2b24;transform:translateY(-2px)}
+.btn.secondary{background:transparent;border:1px solid #777;clip-path:none}
+.small{font-size:.8rem;color:var(--muted);line-height:1.5}
+.section-tag{display:inline-block;color:#fff;background:var(--red);font-weight:900;padding:7px 10px;font-size:.7rem;letter-spacing:.16em;margin-bottom:22px}
+.panel{border:1px solid #444;background:#17171bd9;padding:clamp(22px,5vw,42px);position:relative}
+.panel:before{content:"";position:absolute;left:-1px;top:-1px;width:48px;height:4px;background:var(--red)}
+.progress{height:4px;background:#38383d;margin:28px 0 18px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--red);transition:width .5s}
+.question{font-size:1.35rem;font-weight:800;line-height:1.3;margin:18px 0}
+.answers{display:grid;gap:10px}
+.answer{background:#222228;border:1px solid #45454c;color:white;text-align:left;padding:15px 17px;transition:.2s}
+.answer:hover{border-color:var(--red);transform:translateX(3px)}
+.answer.correct{border-color:#45c486;background:#123326}
+.answer.wrong{border-color:#ff514b;background:#351818}
+.feedback{min-height:28px;color:#ffb1ad;margin:14px 0}
+.start-lights{display:flex;gap:12px;margin:28px 0}
+.light{width:43px;height:43px;border-radius:50%;background:#27272c;border:5px solid #444;box-shadow:inset 0 0 10px #000}
+.light.on{background:#ff1710;box-shadow:0 0 25px #e10600,inset 0 0 8px #fff}
+.certificate{background:var(--paper);color:#151518;padding:clamp(24px,6vw,54px);position:relative;overflow:hidden}
+.certificate:before{content:"";position:absolute;inset:12px;border:1px solid #c9c5c0;pointer-events:none}
+.certificate .kicker{color:var(--red)}
+.certificate h2{font-size:clamp(2.3rem,7vw,5rem);margin:18px 0}
+.certline{height:5px;background:repeating-linear-gradient(90deg,#111 0 16px,transparent 16px 22px);margin:24px 0}
+.cert-details{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #ccc;padding-top:18px;margin-top:30px;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+.flag{display:flex;height:12px;margin-top:26px}
+.flag i{flex:1;background:#111}.flag i:nth-child(2n){background:#fff}
+.hidden{display:none!important}
+.reveal{animation:reveal .7s both}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.hero-grid{grid-template-columns:1fr;gap:0}.car-art{height:160px;order:-1}.topline{margin-bottom:40px}.screen{padding:24px 18px}.car{transform:scale(.8)}}
+@media print{body{background:white}.screen:not(#final){display:none!important}#final{display:block!important;min-height:auto;padding:20px;background:white;color:#111}.certificate{box-shadow:none}.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<section class="screen" id="intro">
+ <div class="wrap">
+  <div class="topline"><span>FORMULA ONE // SPECIAL EVENT</span><span class="pill">LIZA · DRIVER #01</span></div>
+  <div class="hero-grid">
+   <div class="reveal">
+    <div class="kicker">Your birthday. Your grid. Your race.</div>
+    <h1>READY<br>TO <span>RACE?</span></h1>
+    <p class="lead">Лиза, сегодня для тебя подготовлено кое-что особенное. Забудь на минуту о роли зрителя — пришло время оказаться по другую сторону трассы.</p>
+    <button class="btn" onclick="go('briefing')">Запустить двигатель <b>↗</b></button>
+    <p class="small" style="margin-top:18px">Осторожно: впереди возможен выброс адреналина.</p>
+   </div>
+   <div class="car-art" aria-label="Стилизованный гоночный болид"><div class="flame"></div><div class="car"><div class="car-wing"></div><div class="car-body"></div><div class="cockpit"></div><div class="wheel w1"></div><div class="wheel w2"></div></div></div>
+  </div>
+ </div>
+</section>
+<section class="screen hidden" id="briefing">
+ <div class="wrap">
+  <div class="topline"><span>RACE CONTROL</span><span class="pill">01 / BRIEFING</span></div>
+  <div class="panel reveal">
+   <span class="section-tag">TEAM RADIO · MESSAGE INCOMING</span>
+   <h2>ПИЛОТ, НА СВЯЗИ?</h2>
+   <p class="lead">Добро пожаловать на твой персональный гоночный уикенд, Лиза.</p>
+   <p class="lead">Мы знаем, что ты любишь Формулу-1. Поэтому решили: пора не только следить за борьбой за подиум, но и самой почувствовать, каково это — выйти на старт.</p>
+   <p style="font-weight:800;font-size:1.1rem">Но сначала — короткая проверка перед выездом на трассу.</p>
+   <button class="btn" onclick="go('quiz')">Пройти брифинг <b>→</b></button>
+  </div>
+ </div>
+</section>
+<section class="screen hidden" id="quiz">
+ <div class="wrap">
+  <div class="topline"><span>DRIVER CHECK</span><span class="pill">02 / QUICK QUIZ</span></div>
+  <div class="panel">
+   <span class="section-tag">NO PRESSURE. JUST RACING.</span>
+   <div class="kicker" id="qcount">QUESTION 01 / 03</div>
+   <div class="progress"><span id="bar"></span></div>
+   <div class="question" id="question">Как называют место, где команда обслуживает болид во время гонки?</div>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <button class="btn hidden" id="next" onclick="nextQ()">Дальше <b>→</b></button>
+   <p class="small" style="margin:22px 0 0">Подсказка: это не экзамен FIA. Главное — получать удовольствие.</p>
+  </div>
+ </div>
+</section>
+<section class="screen hidden" id="lights">
+ <div class="wrap">
+  <div class="topline"><span>START PROCEDURE</span><span class="pill">03 / LIGHTS OUT</span></div>
+  <div class="panel reveal">
+   <span class="section-tag">FORMATION LAP COMPLETE</span>
+   <h2>ПЯТЬ ОГНЕЙ.<br>ТВОЙ СТАРТ.</h2>
+   <p class="lead">Пристегнись. Следующий поворот — к твоему подарку.</p>
+   <div class="start-lights" aria-label="Пять стартовых огней"><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i></div>
+   <button class="btn" id="startBtn" onclick="startLights()">Зажечь огни</button>
+   <p class="small" id="lightText" style="margin-top:16px">Жми, когда будешь готова.</p>
+  </div>
+ </div>
+</section>
+<section class="screen hidden" id="final">
+ <div class="wrap">
+  <div class="topline no-print"><span>RACE CONTROL // FINAL MESSAGE</span><span class="pill">GIFT UNLOCKED</span></div>
+  <div class="certificate reveal">
+   <div class="kicker">A SPECIAL INVITATION FOR</div>
+   <h2>LIZA<span style="color:#e10600">.</span></h2>
+   <div class="certline"></div>
+   <div class="kicker">YOUR NEXT CHALLENGE</div>
+   <h2 style="font-size:clamp(2rem,6vw,4.2rem)">KARTING<br>EXPERIENCE</h2>
+   <p style="font-size:1.05rem;line-height:1.6;max-width:570px">С днём рождения! 🏁 Желаю тебе ярких эмоций, крутых поворотов, уверенных обгонов и побольше моментов, от которых захватывает дух.</p>
+   <p style="font-size:1.05rem;line-height:1.6;max-width:570px"><b>Пора сменить диван на кокпит.</b> Твой выход на трассу — впереди. Дату выберем вместе!</p>
+   <div class="cert-details"><span>DRIVER: LIZA</span><span>EVENT: KARTING</span><span>DATE: TO BE DECIDED</span></div>
+   <div class="flag"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+   <button class="btn" onclick="window.print()">Сохранить сертификат / PDF ↗</button>
+   <button class="btn secondary" onclick="go('intro')">На старт заново</button>
+  </div>
+  <p class="small no-print" style="margin-top:16px">Совет: можно сохранить этот экран в PDF или распечатать его.</p>
+ </div>
+</section>
+<script>
+const questions=[
+ {q:"Как называют место, где команда обслуживает болид во время гонки?",a:["Пит-лейн","Подиум","Стартовая решётка"],c:0,ok:"Верно! Пит-стоп — важная часть гоночной стратегии."},
+ {q:"Что означает клетчатый флаг?",a:["Пора заезжать в боксы","Гонка окончена","Начался дождь"],c:1,ok:"Точно! Клетчатый флаг означает финиш."},
+ {q:"Как называется круг, на котором пилоты прогревают шины перед стартом?",a:["Квалификационный круг","Круг почёта","Прогревочный круг"],c:2,ok:"Да! Пилоты готовят шины и проверяют условия перед стартом."}
+];
+let qi=0,score=0,answered=false;
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});if(id==='quiz')renderQ()}
+function renderQ(){answered=false;let q=questions[qi];document.getElementById('qcount').textContent=`QUESTION 0${qi+1} / 03`;document.getElementById('bar').style.width=`${qi/3*100}%`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>choose(i,b);box.appendChild(b)})}
+function choose(i,btn){if(answered)return;answered=true;let q=questions[qi];let all=[...document.querySelectorAll('.answer')];all.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){score++;document.getElementById('feedback').textContent=q.ok}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='Ничего страшного — в гонках главное не сдаваться!'}document.getElementById('next').textContent=qi===2?'К старту →':'Следующий вопрос →';document.getElementById('next').classList.remove('hidden')}
+function nextQ(){qi++;if(qi<3)renderQ();else go('lights')}
+function startLights(){let lights=[...document.querySelectorAll('.light')],btn=document.getElementById('startBtn'),txt=document.getElementById('lightText');btn.disabled=true;btn.textContent='СТАРТУЕМ…';let i=0;let timer=setInterval(()=>{if(i<5){lights[i].classList.add('on');i++}else{clearInterval(timer);setTimeout(()=>{lights.forEach(l=>l.classList.remove('on'));txt.textContent='LIGHTS OUT AND AWAY WE GO!';btn.classList.add('hidden');setTimeout(()=>go('final'),1100)},650)}},520)}
+</script>
+</body>
+</html>
