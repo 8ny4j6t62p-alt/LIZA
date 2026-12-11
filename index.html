@@ -126,6 +126,13 @@ img{max-width:100%;}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
 }
 
+
+.driver-reveal{text-align:center;max-width:760px;margin:0 auto}
+.driver-photo-frame{width:min(100%,760px);margin:24px auto 26px;padding:8px;background:#1b1b20;border:1px solid #555;box-shadow:0 22px 55px #0009;position:relative}
+.driver-photo{display:block;width:100%;height:auto;max-height:62svh;object-fit:contain;background:#080809}
+.driver-message{font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.55;color:#e3e1e3;max-width:650px;margin:0 auto 24px}
+@media(max-width:700px){.driver-photo-frame{padding:5px;margin:20px auto}.driver-photo{max-height:55svh;object-fit:contain}.driver-reveal .btn{width:100%;justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -185,13 +192,26 @@ img{max-width:100%;}
   </div>
  </div>
 </section>
+<section class="screen hidden" id="driver">
+ <div class="wrap driver-reveal">
+  <div class="topline"><span>TEAM RADIO // SPECIAL MESSAGE</span><span class="pill">ONE MORE THING</span></div>
+  <span class="section-tag">A MESSAGE FOR YOU, LIZA</span>
+  <h2>ПОХОЖЕ, ТЕБЕ<br>ПЕРЕДАЮТ <span style="color:#e10600">ПРИВЕТ!</span></h2>
+  <p class="driver-message">Даже твой любимый гонщик прислал тебе воздушный поцелуй. 💋<br>А теперь — самое время узнать, что ждёт тебя за финишной чертой.</p>
+  <div class="driver-photo-frame reveal">
+   <img class="driver-photo" src="favorite-driver.webp" alt="Любимый гонщик Лизы посылает воздушный поцелуй">
+  </div>
+  <button class="btn" onclick="go('final')">Открыть подарок <b>↗</b></button>
+  <p class="small" style="margin-top:16px">FINAL MESSAGE FROM RACE CONTROL</p>
+ </div>
+</section>
 <section class="screen hidden" id="final">
  <div class="wrap">
   <div class="topline no-print"><span>RACE CONTROL // FINAL MESSAGE</span><span class="pill">GIFT UNLOCKED</span></div>
   <div class="final-intro reveal">
    <span class="section-tag">GIFT UNLOCKED</span>
    <h2>ЛИЗА, ЭТО ТВОЙ<br><span style="color:#e10600">СТАРТ!</span></h2>
-   <p class="lead">С днём рождения! Пора сменить просмотр гонок на собственный заезд. Твой гоночный подарок уже ждёт тебя</p>
+   <p class="lead">С днём рождения! Пора сменить просмотр гонок на собственный заезд. Твой гоночный подарок уже ждёт тебя — дату выберем вместе!</p>
   </div>
   <div class="real-certificate-wrap reveal">
    <img class="real-certificate-img" src="certificate.webp" alt="Подарочный сертификат FDrive Karting № 1061 на взрослый заезд 20 минут">
@@ -214,7 +234,7 @@ function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add(
 function renderQ(){answered=false;let q=questions[qi];document.getElementById('qcount').textContent=`QUESTION 0${qi+1} / 03`;document.getElementById('bar').style.width=`${qi/3*100}%`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>choose(i,b);box.appendChild(b)})}
 function choose(i,btn){if(answered)return;answered=true;let q=questions[qi];let all=[...document.querySelectorAll('.answer')];all.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){score++;document.getElementById('feedback').textContent=q.ok}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='Ничего страшного — в гонках главное не сдаваться!'}document.getElementById('next').textContent=qi===2?'К старту →':'Следующий вопрос →';document.getElementById('next').classList.remove('hidden')}
 function nextQ(){qi++;if(qi<3)renderQ();else go('lights')}
-function startLights(){let lights=[...document.querySelectorAll('.light')],btn=document.getElementById('startBtn'),txt=document.getElementById('lightText');btn.disabled=true;btn.textContent='СТАРТУЕМ…';let i=0;let timer=setInterval(()=>{if(i<5){lights[i].classList.add('on');i++}else{clearInterval(timer);setTimeout(()=>{lights.forEach(l=>l.classList.remove('on'));txt.textContent='LIGHTS OUT AND AWAY WE GO!';btn.classList.add('hidden');setTimeout(()=>go('final'),1100)},650)}},520)}
+function startLights(){let lights=[...document.querySelectorAll('.light')],btn=document.getElementById('startBtn'),txt=document.getElementById('lightText');btn.disabled=true;btn.textContent='СТАРТУЕМ…';let i=0;let timer=setInterval(()=>{if(i<5){lights[i].classList.add('on');i++}else{clearInterval(timer);setTimeout(()=>{lights.forEach(l=>l.classList.remove('on'));txt.textContent='LIGHTS OUT AND AWAY WE GO!';btn.classList.add('hidden');setTimeout(()=>go('driver'),1100)},650)}},520)}
 </script>
 </body>
 </html>
