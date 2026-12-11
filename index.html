@@ -67,6 +67,13 @@ h2{font-size:clamp(2rem,6vw,4.4rem);line-height:.95;letter-spacing:-.055em}
 @keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media(max-width:700px){.hero-grid{grid-template-columns:1fr;gap:0}.car-art{height:160px;order:-1}.topline{margin-bottom:40px}.screen{padding:24px 18px}.car{transform:scale(.8)}}
 @media print{body{background:white}.screen:not(#final){display:none!important}#final{display:block!important;min-height:auto;padding:20px;background:white;color:#111}.certificate{box-shadow:none}.no-print{display:none!important}}
+
+.real-certificate-wrap{width:min(100%,560px);margin:26px auto 0;padding:10px;background:#f5f3ef;border:1px solid #777;box-shadow:0 24px 60px #0008}
+.real-certificate-img{display:block;width:100%;height:auto}
+.final-intro{text-align:center;margin:0 auto 28px;max-width:680px}
+.final-intro .lead{margin-left:auto;margin-right:auto}
+@media print{.real-certificate-wrap{width:100%;max-width:560px;box-shadow:none;margin:12px auto}.final-intro{color:#111}}
+
 </style>
 </head>
 <body>
@@ -129,16 +136,13 @@ h2{font-size:clamp(2rem,6vw,4.4rem);line-height:.95;letter-spacing:-.055em}
 <section class="screen hidden" id="final">
  <div class="wrap">
   <div class="topline no-print"><span>RACE CONTROL // FINAL MESSAGE</span><span class="pill">GIFT UNLOCKED</span></div>
-  <div class="certificate reveal">
-   <div class="kicker">A SPECIAL INVITATION FOR</div>
-   <h2>LIZA<span style="color:#e10600">.</span></h2>
-   <div class="certline"></div>
-   <div class="kicker">YOUR NEXT CHALLENGE</div>
-   <h2 style="font-size:clamp(2rem,6vw,4.2rem)">KARTING<br>EXPERIENCE</h2>
-   <p style="font-size:1.05rem;line-height:1.6;max-width:570px">С днём рождения! 🏁 Желаю тебе ярких эмоций, крутых поворотов, уверенных обгонов и побольше моментов, от которых захватывает дух.</p>
-   <p style="font-size:1.05rem;line-height:1.6;max-width:570px"><b>Пора сменить диван на кокпит.</b> Твой выход на трассу — впереди. Дату выберем вместе!</p>
-   <div class="cert-details"><span>DRIVER: LIZA</span><span>EVENT: KARTING</span><span>DATE: TO BE DECIDED</span></div>
-   <div class="flag"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="final-intro reveal">
+   <span class="section-tag">GIFT UNLOCKED</span>
+   <h2>ЛИЗА, ЭТО ТВОЙ<br><span style="color:#e10600">СТАРТ!</span></h2>
+   <p class="lead">С днём рождения! Пора сменить просмотр гонок на собственный заезд. Твой гоночный подарок уже ждёт тебя — дату выберем вместе!</p>
+  </div>
+  <div class="real-certificate-wrap reveal">
+   <img class="real-certificate-img" src="certificate.webp" alt="Подарочный сертификат FDrive Karting № 1061 на взрослый заезд 20 минут">
   </div>
   <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
    <button class="btn" onclick="window.print()">Сохранить сертификат / PDF ↗</button>
